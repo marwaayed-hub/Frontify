@@ -1,0 +1,263 @@
+:root {
+    --primary-color: #2563EB;
+    --secondary-color: #1E40AF;
+    --accent-color: #3B82F6;
+    --bg-color: #0F172A;
+    --card-bg: #1E293B;
+    --text-color: #F8FAFC;
+    --text-muted: #94A3B8;
+    --shadow-color: rgba(37, 99, 235, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.code-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    color: var(--accent-color);
+    opacity: 0.15;
+    font-family: monospace;
+    font-size: 1.5rem;
+    animation: float 15s infinite linear;
+    text-shadow: 0 0 10px var(--accent-color);
+}
+
+.particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { top: 60%; left: 20%; animation-delay: -3s; }
+.particle:nth-child(3) { top: 40%; left: 80%; animation-delay: -6s; }
+.particle:nth-child(4) { top: 80%; left: 60%; animation-delay: -9s; }
+.particle:nth-child(5) { top: 30%; left: 40%; animation-delay: -12s; }
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.15;
+    }
+    25% {
+        transform: translate(100px, 100px) rotate(90deg);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translate(200px, 0) rotate(180deg);
+        opacity: 0.15;
+    }
+    75% {
+        transform: translate(100px, -100px) rotate(270deg);
+        opacity: 0.25;
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+        opacity: 0.15;
+    }
+}
+
+.course-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titlePulse 2s infinite;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+@keyframes titlePulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px var(--primary-color);
+    }
+    50% {
+        transform: scale(1.02);
+        text-shadow: 0 0 30px var(--accent-color);
+    }
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 4rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.lessons {
+    display: grid;
+    gap: 2rem;
+}
+
+.lesson-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transform-origin: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(37, 99, 235, 0.1),
+        rgba(30, 64, 175, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px var(--shadow-color);
+    border-color: var(--accent-color);
+}
+
+.lesson-card:hover::before {
+    opacity: 1;
+}
+
+.lesson-content {
+    position: relative;
+    z-index: 1;
+}
+
+.lesson-card h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.lesson-card h2::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    transition: width 0.3s ease;
+}
+
+.lesson-card:hover h2::after {
+    width: 100px;
+}
+
+.course-content {
+    margin-bottom: 1.5rem;
+}
+
+.course-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-content ul {
+    list-style: none;
+}
+
+.course-content li {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-muted);
+}
+
+.course-content li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    opacity: 0.7;
+}
+
+.practice-section {
+    background: linear-gradient(135deg, 
+        rgba(37, 99, 235, 0.1),
+        rgba(30, 64, 175, 0.1));
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--accent-color);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.lesson-card:hover .practice-section {
+    background: linear-gradient(135deg, 
+        rgba(37, 99, 235, 0.2),
+        rgba(30, 64, 175, 0.2));
+    transform: scale(1.02);
+    border-color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .lesson-card {
+        padding: 1.5rem;
+    }
+
+    .lesson-card h2 {
+        font-size: 1.5rem;
+    }
+}
+.href{
+    text-decoration: none;
+}

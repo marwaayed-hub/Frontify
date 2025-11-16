@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontify - HTML Quiz</title>
+    <link rel="stylesheet" href="quizzhtmlM.css">
+</head>
+<body>
+    <div class="coding-background"></div>
+    
+    <nav class="sidebar">
+        <div class="logo">Frontify</div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="chapter-nav">
+                <button class="back-button"><a href="gameM.HTML" class="href"> ←</a></button>
+                <h1>HTML QUIZ - NIVEAU 1</h1>
+            </div>
+            <div class="user-stats">
+                <div class="stat">❤️ <span id="lives">3</span></div>
+                <div class="stat">⭐ <span id="score">0</span></div>
+                <div class="stat">📊 <span id="progress">0/10</span></div>
+            </div>
+        </header>
+
+        <div class="quiz-container">
+            <div class="quiz-progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Chargement de la question...</h2>
+                <div class="options-container">
+                    <!-- Options will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <div class="feedback-container hidden">
+                <div class="feedback-content">
+                    <div class="feedback-icon">✨</div>
+                    <h3 class="feedback-text">Excellent!</h3>
+                    <button class="next-button">Question Suivante</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-container hidden">
+            <h2>Quiz Terminé!</h2>
+            <div class="results-content">
+                <div class="score-display">
+                    <div class="final-score">0</div>
+                    <p>points</p>
+                </div>
+                <div class="achievements">
+                    <div class="achievement">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-text">Précision</div>
+                        <div class="achievement-value">0%</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-text">Vitesse</div>
+                        <div class="achievement-value">0s</div>
+                    </div>
+                </div>
+                <button class="restart-button">Recommencer le Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="quiz-data.js"></script>
+    <script src="quizzhtml.js"></script>
+</body>
+</html>
